@@ -95,6 +95,30 @@ nav.scrolled{background:rgba(14,20,32,.88);-webkit-backdrop-filter:blur(14px);ba
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media(max-width:640px){.hero-scroll{display:none}}
 
+/* ===== COUNTDOWN CLOCK ===== */
+.cd-wrap{margin-top:36px;display:inline-flex;flex-direction:column;align-items:flex-start;gap:0}
+.cd-label{font-family:var(--lat);font-size:9.5px;font-weight:700;letter-spacing:.32em;color:#FFB347;text-shadow:0 0 14px rgba(255,179,71,.7);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cd-label::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF4D4D;box-shadow:0 0 8px #FF4D4D,0 0 20px rgba(255,77,77,.5);animation:cdPulse 1s ease-in-out infinite}
+.cd-board{display:flex;align-items:flex-end;gap:4px}
+.cd-unit{display:flex;flex-direction:column;align-items:center;gap:5px}
+.cd-digits{display:flex;gap:3px}
+.cd-digit{width:52px;height:70px;background:linear-gradient(175deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 100%);border:1px solid rgba(255,179,71,.22);border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 32px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:'Courier New',monospace;font-size:40px;font-weight:900;color:#fff;text-shadow:0 0 20px rgba(255,220,120,.6),0 2px 4px rgba(0,0,0,.8);position:relative;overflow:hidden;transition:color .15s}
+.cd-digit::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.35)}
+.cd-sep{font-size:44px;font-weight:900;color:rgba(255,179,71,.7);line-height:70px;padding:0 2px;text-shadow:0 0 16px rgba(255,179,71,.5);animation:cdBlink 1s step-end infinite}
+.cd-name{font-family:var(--goth);font-size:10px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.45);text-transform:uppercase}
+.cd-deadline{margin-top:14px;font-family:var(--goth);font-size:12.5px;color:rgba(255,255,255,.6);letter-spacing:.08em;display:flex;align-items:center;gap:6px}
+.cd-deadline strong{color:#FFB347;font-weight:800}
+.cd-expired{font-family:var(--mincho);font-size:20px;font-weight:800;color:#FF4D4D;text-shadow:0 0 20px rgba(255,77,77,.5);letter-spacing:.06em;padding:14px 0}
+@keyframes cdPulse{0%,100%{opacity:1;box-shadow:0 0 8px #FF4D4D,0 0 20px rgba(255,77,77,.5)}50%{opacity:.4;box-shadow:0 0 4px #FF4D4D}}
+@keyframes cdBlink{0%,100%{opacity:1}50%{opacity:.15}}
+@media(max-width:640px){
+  .cd-digit{width:38px;height:52px;font-size:29px;border-radius:7px}
+  .cd-sep{font-size:32px;line-height:52px}
+  .cd-label{font-size:8.5px;letter-spacing:.22em}
+  .cd-name{font-size:9px}
+  .cd-deadline{font-size:11.5px}
+}
+
 /* ---------- marquee ---------- */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;overflow:hidden;background:var(--ink)}
 .marquee-track{display:flex;gap:56px;width:max-content;animation:mq 36s linear infinite;font-family:var(--lat);font-weight:600;font-size:14px;letter-spacing:.28em;color:var(--tx-muted);white-space:nowrap}
@@ -1074,6 +1098,45 @@ footer p{margin-top:16px}
     <div class="hero-btns">
       <a class="btn btn-solid" href="https://forms.gle/8P6FBtdYy763ArKVA" target="_blank" rel="noopener">深田ゼミにエントリーする</a>
       <a class="btn btn-ghost" href="#about">どんなゼミ？</a>
+    </div>
+
+    <!-- ===== COUNTDOWN CLOCK ===== -->
+    <div class="cd-wrap" id="cdWrap">
+      <span class="cd-label">ENTRY DEADLINE COUNTDOWN</span>
+      <div class="cd-board" id="cdBoard">
+        <div class="cd-unit">
+          <div class="cd-digits">
+            <div class="cd-digit" id="cdD0">0</div>
+            <div class="cd-digit" id="cdD1">0</div>
+          </div>
+          <span class="cd-name">DAYS</span>
+        </div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit">
+          <div class="cd-digits">
+            <div class="cd-digit" id="cdH0">0</div>
+            <div class="cd-digit" id="cdH1">0</div>
+          </div>
+          <span class="cd-name">HOURS</span>
+        </div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit">
+          <div class="cd-digits">
+            <div class="cd-digit" id="cdM0">0</div>
+            <div class="cd-digit" id="cdM1">0</div>
+          </div>
+          <span class="cd-name">MINUTES</span>
+        </div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit">
+          <div class="cd-digits">
+            <div class="cd-digit" id="cdS0">0</div>
+            <div class="cd-digit" id="cdS1">0</div>
+          </div>
+          <span class="cd-name">SECONDS</span>
+        </div>
+      </div>
+      <p class="cd-deadline">締め切り：<strong>11月29日（日）午後5時</strong>　エントリーシート受付終了</p>
     </div>
     <div class="hero-row">
       <button type="button" class="btn btn-pv" id="pvOpen"><span class="pv-tri" aria-hidden="true"></span>PVを見る</button>
@@ -4077,6 +4140,63 @@ safe('masatter',function(){
 
   // ページを開いたときに、バーへ最新のひとことだけ先に読み込む
   if(MASATTER_URL) load();
+});
+
+
+// ===== COUNTDOWN CLOCK =====
+safe('countdown', function(){
+  // 締め切り：2026年11月29日（日）17:00 JST
+  var DEADLINE = new Date('2026-11-29T17:00:00+09:00').getTime();
+
+  function pad2(n){ return n < 10 ? '0'+n : ''+n; }
+
+  function setDigit(id, ch){
+    var el = document.getElementById(id);
+    if(el) el.textContent = ch;
+  }
+
+  function tick(){
+    var now = Date.now();
+    var diff = DEADLINE - now;
+
+    if(diff <= 0){
+      // 締め切り後
+      var board = document.getElementById('cdBoard');
+      var label = document.querySelector('.cd-label');
+      var dl = document.querySelector('.cd-deadline');
+      if(board){ board.style.display='none'; }
+      if(label){ label.textContent='ENTRY CLOSED'; label.style.color='#FF4D4D'; label.style.textShadow='0 0 14px rgba(255,77,77,.7)'; }
+      if(dl){ dl.innerHTML='エントリー受付は<strong style="color:#FF4D4D">終了</strong>しました。ありがとうございました。'; }
+      return; // タイマー停止
+    }
+
+    var totalSec = Math.floor(diff / 1000);
+    var s = totalSec % 60;
+    var totalMin = Math.floor(totalSec / 60);
+    var m = totalMin % 60;
+    var totalH = Math.floor(totalMin / 60);
+    var h = totalH % 24;
+    var d = Math.floor(totalH / 24);
+
+    var ds = pad2(d), hs = pad2(h), ms = pad2(m), ss = pad2(s);
+    setDigit('cdD0', ds[0]); setDigit('cdD1', ds[1]);
+    setDigit('cdH0', hs[0]); setDigit('cdH1', hs[1]);
+    setDigit('cdM0', ms[0]); setDigit('cdM1', ms[1]);
+    setDigit('cdS0', ss[0]); setDigit('cdS1', ss[1]);
+
+    // 残り24時間以内：赤くハイライト
+    var digits = document.querySelectorAll('.cd-digit');
+    var urgent = diff < 86400000;
+    for(var i=0;i<digits.length;i++){
+      digits[i].style.color = urgent ? '#FF4D4D' : '';
+      digits[i].style.textShadow = urgent ? '0 0 20px rgba(255,77,77,.8),0 2px 4px rgba(0,0,0,.8)' : '';
+      digits[i].style.borderColor = urgent ? 'rgba(255,77,77,.4)' : '';
+    }
+
+    setTimeout(tick, 1000);
+  }
+
+  tick();
 });
 </script>
 </body>
